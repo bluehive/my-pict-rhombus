@@ -23,6 +23,10 @@
 //
 // CLI でも定義の検査だけなら:
 //   racket examples/fractal-construction-drracket.rhm
+//
+// 同じ幾何をウィンドウで動的再生する場合（目的・ライブラリが異なる）:
+//   racket examples/fractal-construction-big-bang.rkt
+//   → #lang racket / 2htdp/universe（big-bang）。pict ではない。
 // ============================================================
 
 import:

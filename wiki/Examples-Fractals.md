@@ -437,19 +437,20 @@ racket examples/fractal-construction-big-bang.rkt --self-check
 #lang racket
 (require 2htdp/image 2htdp/universe lang/posn)
 
+(define MAX-DEPTH 5)  ; 必ずモジュール先頭で定義（抜粋だけコピペすると unbound になる）
 (struct world (mode depth paused) #:transparent)
 ;; mode ∈ {'koch, 'sierpinski}
+(define INITIAL-WORLD (world 'koch 0 #false))
 
 (define (tock w)
-  (cond
-    [(world-paused w) w]
-    [else
-     (define d (world-depth w))
-     (define next (if (>= d MAX-DEPTH) 0 (add1 d)))
-     (world (world-mode w) next #f)]))
+  (if (world-paused w)
+      w
+      (let* ([d (world-depth w)]
+             [next (if (>= d MAX-DEPTH) 0 (add1 d))])
+        (world (world-mode w) next #false))))
 
 (define (render w)
-  ;; koch-points / sierpinski は §2・§5 と同型の幾何
+  ;; koch-points / sierpinski は §2・§5 と同型（完全版は .rkt を Run）
   (above/align "left"
                (text (status-line w) 14 "black")
                (frame-for w)))
@@ -460,6 +461,11 @@ racket examples/fractal-construction-big-bang.rkt --self-check
   [on-key on-key-handler]
   [name "Fractal construction (big-bang)"])
 ```
+
+> **DrRacket で `MAX-DEPTH: unbound identifier` と出るとき**  
+> 1. **Definitions 全体**を `examples/fractal-construction-big-bang.rkt` から開き直す（Wiki 抜粋だけでは `status-line` 等が足りない）  
+> 2. Language → **Determine language from source**（`#lang racket` を使う）  
+> 3. ファイルを保存してから **Run**
 
 ポイント:
 

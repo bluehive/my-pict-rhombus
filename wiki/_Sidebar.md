@@ -3,6 +3,8 @@
 - [Home](Home)
 - **Guides & Tutorials**
   - [Rhombus Quick Tutorial](Rhombus-Quick-Tutorial)
+  - [Rhombus Essentials](Rhombus-Essentials)
+  - [Rhombus Cheat Sheet](Rhombus-Cheat-Sheet)
   - [Graphics libs overview](Graphics-Libraries-Overview)
   - [Shrubbery Notation](Shrubbery-Notation)
 - **Chapters**

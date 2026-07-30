@@ -37,6 +37,8 @@ import: pict open
 | ページ | 内容 |
 |--------|------|
 | [Rhombus-Quick-Tutorial](Rhombus-Quick-Tutorial) | **Rhombus 公式クイック入門**（画像で学ぶステップバイステップチュートリアル翻訳） |
+| [Rhombus-Essentials](Rhombus-Essentials) | **Rhombus 基本文法・シンタックス**（[re-sketching-rhombus からコピー](https://github.com/bluehive/re-sketching-rhombus/wiki/Rhombus-Essentials)） |
+| [Rhombus-Cheat-Sheet](Rhombus-Cheat-Sheet) | **Rhombus 文法クイックリファレンス**（[re-sketching-rhombus からコピー](https://github.com/bluehive/re-sketching-rhombus/wiki/Rhombus-Cheat-Sheet)） |
 | [Graphics-Libraries-Overview](Graphics-Libraries-Overview) | **pict / draw / slideshow / big-bang** の特徴・可否・アニメ有無 |
 | [Shrubbery-Notation](Shrubbery-Notation) | シュラブリー記法（re-sketching issues [#1](https://github.com/bluehive/re-sketching-rhombus/issues/1) / [#2](https://github.com/bluehive/re-sketching-rhombus/issues/2) の転記） |
 
