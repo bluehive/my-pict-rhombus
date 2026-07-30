@@ -16,6 +16,9 @@
 - [9 Radial Shapes](9-Pict-Radial-Shapes)
 - [10 Balloons](10-Pict-Speech-Balloons)
 - [11 Code as Picts](11-Code-as-Picts)
+- **Guides**
+  - [Graphics libs overview](Graphics-Libraries-Overview)
+  - [Shrubbery Notation](Shrubbery-Notation)
 - **Samples**
   - [Fractals ×5](Examples-Fractals)
 

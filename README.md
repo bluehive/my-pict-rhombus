@@ -24,6 +24,8 @@ Wiki に各章の日本語翻訳（概要・主要 API・コード例）を掲�
 | 吹き出し | [Pict-Speech-Balloons](https://github.com/bluehive/my-pict-rhombus/wiki/10-Pict-Speech-Balloons) |
 | コード as Pict | [Code-as-Picts](https://github.com/bluehive/my-pict-rhombus/wiki/11-Code-as-Picts) |
 | **サンプル: フラクタル ×5** | [Examples-Fractals](https://github.com/bluehive/my-pict-rhombus/wiki/Examples-Fractals) |
+| **グラフィック系比較** | [Graphics-Libraries-Overview](https://github.com/bluehive/my-pict-rhombus/wiki/Graphics-Libraries-Overview) |
+| **Shrubbery 記法** | [Shrubbery-Notation](https://github.com/bluehive/my-pict-rhombus/wiki/Shrubbery-Notation) |
 
 ## 実行環境（重要）
 

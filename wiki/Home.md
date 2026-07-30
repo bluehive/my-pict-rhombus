@@ -30,6 +30,13 @@ import: pict open
 | 10 | 吹き出し | [10-Pict-Speech-Balloons](10-Pict-Speech-Balloons) |
 | 11 | コード as Pict | [11-Code-as-Picts](11-Code-as-Picts) |
 
+## ガイド・比較
+
+| ページ | 内容 |
+|--------|------|
+| [Graphics-Libraries-Overview](Graphics-Libraries-Overview) | **pict / draw / slideshow / big-bang** の特徴・可否・アニメ有無 |
+| [Shrubbery-Notation](Shrubbery-Notation) | シュラブリー記法（re-sketching issues [#1](https://github.com/bluehive/re-sketching-rhombus/issues/1) / [#2](https://github.com/bluehive/re-sketching-rhombus/issues/2) の転記） |
+
 ## サンプル
 
 | ページ | 内容 |
@@ -40,4 +47,4 @@ import: pict open
 
 ## 注意
 
-これは公式マニュアルの**日本語翻訳・要約**です。API の完全な契約や最新の細部は原文を参照してください。
+これは公式マニュアルの**日本語翻訳・要約**および比較メモです。API の完全な契約や最新の細部は原文を参照してください。
