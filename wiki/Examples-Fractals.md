@@ -10,10 +10,14 @@
 | 4 | **3D 風** | シェルピンスキー四面体（斜投影） | [`examples/fractal-tetrahedron-3d.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-tetrahedron-3d.rhm) |
 | 5 | **アニメ** | コッホ雪片の構築過程（深さ 0→n） | [`examples/fractal-koch-animate.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-koch-animate.rhm) |
 
-前提:
+前提（**Racket 8.14+ と Rhombus**。Ubuntu 同梱 8.10 では動きません）:
 
 ```bash
-raco pkg install rhombus-pict-lib   # 未導入の場合
+# 8.10 だと rhombus/lang/reader が見つからない
+which racket && racket --version
+# mise 利用時の例:
+export PATH="$HOME/.local/share/mise/installs/racket/8.18/bin:$PATH"
+raco pkg install rhombus rhombus-pict-lib   # 未導入の場合
 racket examples/fractal-sierpinski.rhm
 ```
 

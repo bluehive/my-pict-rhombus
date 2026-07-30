@@ -25,12 +25,50 @@ Wiki に各章の日本語翻訳（概要・主要 API・コード例）を掲�
 | コード as Pict | [Code-as-Picts](https://github.com/bluehive/my-pict-rhombus/wiki/11-Code-as-Picts) |
 | **サンプル: フラクタル ×5** | [Examples-Fractals](https://github.com/bluehive/my-pict-rhombus/wiki/Examples-Fractals) |
 
+## 実行環境（重要）
+
+サンプルは **Rhombus**（`#lang rhombus`）と **rhombus-pict** が必要です。  
+Ubuntu 同梱の **Racket 8.10** には Rhombus が無く、次のエラーになります:
+
+```text
+standard-module-name-resolver: collection not found
+  for module path: rhombus/lang/reader
+  collection: "rhombus/lang"
+  ... racket/8.10/collects ...
+```
+
+### 推奨: Racket 8.18 + mise（このマシンでの例）
+
+```bash
+# いまの racket がどれか確認
+which racket
+racket --version
+# → 8.10 なら、8.18 を PATH の先頭に
+export PATH="$HOME/.local/share/mise/installs/racket/8.18/bin:$PATH"
+# またはフルパスで
+# ~/.local/share/mise/installs/racket/8.18/bin/racket examples/fractal-sierpinski.rhm
+
+racket --version   # Welcome to Racket v8.18 であること
+
+# 未導入なら（8.18 の raco で）
+raco pkg install rhombus rhombus-pict-lib
+```
+
+conda の `(base)` 環境でも、**先に mise の 8.18 が `which racket` に出る**ようにしてください。  
+`/usr/bin/racket`（8.10）を拾っていると、パッケージを入れても Rhombus は使えません。
+
+### 新規に Racket を入れる場合
+
+- [Download Racket](https://download.racket-lang.org/) の **8.14 以降**（可能なら最新）を推奨  
+- または `mise install racket@8.18` など  
+- その後: `raco pkg install rhombus rhombus-pict-lib`
+
 ## フラクタルサンプル
 
 Wiki に静的 3 種・3D 風 1 種・構築アニメ 1 種のコードを掲載しています。実行用スクリプト:
 
 ```bash
-raco pkg install rhombus-pict-lib   # 未導入なら
+# 上の「実行環境」を済ませてから
 racket examples/fractal-sierpinski.rhm
 racket examples/fractal-koch.rhm
 racket examples/fractal-tree.rhm
