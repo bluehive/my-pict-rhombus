@@ -24,6 +24,22 @@ Wiki に各章の日本語翻訳（概要・主要 API・コード例）を掲�
 | 吹き出し | [Pict-Speech-Balloons](https://github.com/bluehive/my-pict-rhombus/wiki/10-Pict-Speech-Balloons) |
 | コード as Pict | [Code-as-Picts](https://github.com/bluehive/my-pict-rhombus/wiki/11-Code-as-Picts) |
 
+## Wiki の同期
+
+翻訳本文はリポジトリの `wiki/` にあります（メインブランチでも閲覧可）。
+
+```text
+https://github.com/bluehive/my-pict-rhombus/tree/main/wiki
+```
+
+GitHub Wiki へ反映:
+
+```bash
+# 初回のみ: https://github.com/bluehive/my-pict-rhombus/wiki で
+# 「Create the first page」を一度保存してから
+bash scripts/publish-wiki.sh
+```
+
 ## ライセンス
 
 [MIT](LICENSE)
