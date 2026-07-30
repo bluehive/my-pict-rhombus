@@ -1,2 +1,31 @@
 # my-pict-rhombus
-Rhombus pict ドキュメント（日本語）— Functional Pictures 公式マニュアルの翻訳・Wiki
+
+[Rhombus pict](https://docs.racket-lang.org/rhombus-pict/index.html)（**Pict: Functional Pictures**）の公式ドキュメントを、日本語で整理したリポジトリです。
+
+- **GitHub Wiki:** https://github.com/bluehive/my-pict-rhombus/wiki  
+- **原文:** https://docs.racket-lang.org/rhombus-pict/index.html  
+- **パッケージ:** `rhombus-pict-lib`（`import: pict open`）
+
+## 内容
+
+Wiki に各章の日本語翻訳（概要・主要 API・コード例）を掲載しています。
+
+| 章 | Wiki |
+|----|------|
+| 概要 | [Overview](https://github.com/bluehive/my-pict-rhombus/wiki/1-Overview) |
+| Pict オブジェクト | [Pict-Objects](https://github.com/bluehive/my-pict-rhombus/wiki/2-Pict-Objects) |
+| コンストラクタ | [Pict-Constructors](https://github.com/bluehive/my-pict-rhombus/wiki/3-Pict-Constructors) |
+| 結合 | [Pict-Combiners](https://github.com/bluehive/my-pict-rhombus/wiki/4-Pict-Combiners) |
+| アニメーション | [Pict-Animators](https://github.com/bluehive/my-pict-rhombus/wiki/5-Pict-Animators) |
+| 再構築 | [Pict-Rebuilds](https://github.com/bluehive/my-pict-rhombus/wiki/6-Pict-Rebuilds) |
+| ファインダ | [Pict-Finders](https://github.com/bluehive/my-pict-rhombus/wiki/7-Pict-Finders) |
+| テキスト | [Pict-Text-Layout](https://github.com/bluehive/my-pict-rhombus/wiki/8-Pict-Text-Layout) |
+| 放射状図形 | [Pict-Radial-Shapes](https://github.com/bluehive/my-pict-rhombus/wiki/9-Pict-Radial-Shapes) |
+| 吹き出し | [Pict-Speech-Balloons](https://github.com/bluehive/my-pict-rhombus/wiki/10-Pict-Speech-Balloons) |
+| コード as Pict | [Code-as-Picts](https://github.com/bluehive/my-pict-rhombus/wiki/11-Code-as-Picts) |
+
+## ライセンス
+
+[MIT](LICENSE)
+
+翻訳は学習・参照用です。正確な仕様は常に[公式ドキュメント](https://docs.racket-lang.org/rhombus-pict/index.html)を正としてください。

@@ -1,0 +1,35 @@
+# Pict: Functional Pictures（日本語）
+
+Rhombus の **pict** ライブラリは、2D の**関数型**な絵（静的・アニメーション）を組み立てるためのものです。
+
+```rhombus
+import: pict open
+// パッケージ: rhombus-pict-lib
+```
+
+- **原文:** https://docs.racket-lang.org/rhombus-pict/index.html  
+- **用途:** 論文図・スライド・Scribble 文書・画面描画・ビットマップ／ベクタ保存 など  
+
+## 章一覧
+
+| # | 章 | ページ |
+|---|----|--------|
+| 1 | 概要 | [1-Overview](1-Overview) |
+| 1.1 | 静的 Pict | [1.1-Static-Picts](1.1-Static-Picts) |
+| 1.2 | アニメ Pict | [1.2-Animated-Picts](1.2-Animated-Picts) |
+| 1.3 | Nothing | [1.3-The-Nothing-Pict](1.3-The-Nothing-Pict) |
+| 1.4 | 同一性 | [1.4-Identity](1.4-Identity) |
+| 2 | Pict オブジェクト | [2-Pict-Objects](2-Pict-Objects) |
+| 3 | コンストラクタ | [3-Pict-Constructors](3-Pict-Constructors) |
+| 4 | 結合 | [4-Pict-Combiners](4-Pict-Combiners) |
+| 5 | アニメータ | [5-Pict-Animators](5-Pict-Animators) |
+| 6 | 再構築 | [6-Pict-Rebuilds](6-Pict-Rebuilds) |
+| 7 | ファインダ | [7-Pict-Finders](7-Pict-Finders) |
+| 8 | テキスト | [8-Pict-Text-Layout](8-Pict-Text-Layout) |
+| 9 | 放射状図形 | [9-Pict-Radial-Shapes](9-Pict-Radial-Shapes) |
+| 10 | 吹き出し | [10-Pict-Speech-Balloons](10-Pict-Speech-Balloons) |
+| 11 | コード as Pict | [11-Code-as-Picts](11-Code-as-Picts) |
+
+## 注意
+
+これは公式マニュアルの**日本語翻訳・要約**です。API の完全な契約や最新の細部は原文を参照してください。
