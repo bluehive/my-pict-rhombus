@@ -1,7 +1,10 @@
 #lang rhombus
 
-// アニメ: コッホ雪片の「構築過程」（深さ 0 → 5）
+// アニメ: コッホ雪片の「構築過程」→ PNG 連番
 //   racket examples/fractal-koch-animate.rhm
+//
+// DrRacket で snapshot ストリップ / explain_anim を見る場合は:
+//   examples/fractal-construction-drracket.rhm
 //
 // switch で各深さの静的 pict を epoch 順に並べ、
 // 描写過程をアニメ pict として表現する。

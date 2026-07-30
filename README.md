@@ -73,7 +73,8 @@ racket examples/fractal-sierpinski.rhm
 racket examples/fractal-koch.rhm
 racket examples/fractal-tree.rhm
 racket examples/fractal-tetrahedron-3d.rhm
-racket examples/fractal-koch-animate.rhm   # koch-step-*.png を出力
+racket examples/fractal-construction-drracket.rhm   # 定義のみ。DrRacket 向け
+racket examples/fractal-koch-animate.rhm            # PNG 連番（任意）
 ```
 
 | ファイル | 内容 |
@@ -82,7 +83,14 @@ racket examples/fractal-koch-animate.rhm   # koch-step-*.png を出力
 | `examples/fractal-koch.rhm` | コッホ雪片（静的） |
 | `examples/fractal-tree.rhm` | フラクタル木（静的） |
 | `examples/fractal-tetrahedron-3d.rhm` | シェルピンスキー四面体（斜投影・3D 風） |
-| `examples/fractal-koch-animate.rhm` | コッホ構築過程（`switch` アニメ） |
+| `examples/fractal-construction-drracket.rhm` | **構築過程**（snapshot ストリップ + `explain_anim`） |
+| `examples/fractal-koch-animate.rhm` | コッホ構築の PNG 連番出力 |
+
+### DrRacket で構築アニメを見る
+
+1. `examples/fractal-construction-drracket.rhm` を開く  
+2. **Run**  
+3. Interactions で `koch_board` や `sierpinski_board`（または `all_boards`）を評価  
 
 ## Wiki の同期
 

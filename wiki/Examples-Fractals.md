@@ -8,7 +8,7 @@
 | 2 | **静的** | コッホ雪片 | [`examples/fractal-koch.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-koch.rhm) |
 | 3 | **静的** | フラクタル木 | [`examples/fractal-tree.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-tree.rhm) |
 | 4 | **3D 風** | シェルピンスキー四面体（斜投影） | [`examples/fractal-tetrahedron-3d.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-tetrahedron-3d.rhm) |
-| 5 | **アニメ** | コッホ雪片の構築過程（深さ 0→n） | [`examples/fractal-koch-animate.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-koch-animate.rhm) |
+| 5 | **アニメ（DrRacket）** | 構築過程: snapshot ストリップ + `explain_anim` | [`examples/fractal-construction-drracket.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-construction-drracket.rhm) |
 
 前提（**Racket 8.14+ と Rhombus**。Ubuntu 同梱 8.10 では動きません）:
 
@@ -292,59 +292,85 @@ draw_tetra(3, 260).pad(12)
 
 ---
 
-## 5. アニメ — コッホ雪片の構築過程
+## 5. アニメ（DrRacket 向け）— 構築過程の可視化
 
-深さ `0, 1, …, n` の静的 pict を作り、`switch` で epoch 順に並べます。  
-2D フラクタルが段階的に細かくなっていく「描写過程」のアニメです。
+深さ `0, 1, …, n` の静的 pict を `switch` で epoch 直列化した**アニメ pict**を作ります。  
+DrRacket の Interactions はタイムラインを自動再生しないため、公式 [animate](https://docs.racket-lang.org/rhombus-pict/animate.html) 章と同じく:
+
+1. **`snapshot` ストリップ** — 各 epoch の静止画を横並び  
+2. **`explain_anim`** — タイムライン説明図  
+
+で「描写過程」を**静的な絵として**見せます。
+
+実行ファイル（推奨）:
+
+[`examples/fractal-construction-drracket.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-construction-drracket.rhm)
+
+### DrRacket での見方
+
+1. 上記ファイルを開く（**Racket 8.14+ / Rhombus**。Ubuntu 同梱 8.10 不可）  
+2. **Run**  
+3. **Interactions** で次を評価（結果が画像で表示される）:
+
+```rhombus
+koch_strip          // コッホ: depth 0..n 横並び
+koch_explain        // コッホ: explain_anim
+koch_board          // ストリップ + explain のボード
+
+sierpinski_strip
+sierpinski_explain
+sierpinski_board
+
+all_boards          // 両方まとめて
+```
+
+### コアの考え方（抜粋）
 
 ```rhombus
 #lang rhombus
-import:
-  pict open
-  draw open
+import: pict open
+// draw open と koch_points / polyline_dc は §2 と同じ
 
-// （koch_segment / koch_points / polyline_dc は §2 と同じ）
+// 各 epoch の snapshot をラベル付きで横並び
+fun snapshot_strip(anim :: Pict,
+                   ~label_prefix: label_prefix = "depth",
+                   ~sep: sep = 12,
+                   ~scale: sc = 1.0):
+  let cells:
+    for List (i in 0..anim.duration):
+      let frame = anim.snapshot(i).scale(sc)
+      let lab = text(label_prefix ++ " = " ++ to_string(i))
+      stack(~sep: 6, lab, frame)
+  beside(~sep: sep, ~vert: #'top, & cells)
 
-fun set_extents(a :: Pict, i, n, sec):
-  cond
-  | i >= n: a
-  | ~else: set_extents(a.epoch_set_extent(i, sec), i + 1, n, sec)
-
-fun koch_construction_anim(~max_depth: max_depth = 5,
-                           ~size: size = 280,
-                           ~sec_per_step: sec = 0.8):
+// 深さ 0..max を switch でアニメ pict に
+fun koch_construction_anim(~max_depth: max_depth = 4, ~size: size = 140):
   let frames:
     for List (depth in 0..=max_depth):
-      let snow = polyline_dc(koch_points(depth, size),
-                             ~line: "darkblue",
-                             ~line_width: 1.5)
-      let label = text("depth = " ++ to_string(depth))
-      stack(label.pad(~bottom: 8), snow).pad(12)
-  // 各深さを 1 epoch として直列接続
-  let anim = switch(& frames)
-  set_extents(anim, 0, anim.duration, sec)
+      polyline_dc(koch_points(depth, size),
+                  ~line: "darkblue",
+                  ~line_width: 1.3).pad(6)
+  switch(& frames)
 
-def anim = koch_construction_anim(~max_depth: 5)
-
-// プレビュー: 各 epoch の静止画
-// anim.snapshot(0) … anim.snapshot(anim.duration - 1)
-// スライドでは anim をそのまま配置できる
-anim
+def koch_anim = koch_construction_anim()
+def koch_strip = snapshot_strip(koch_anim)
+// steps: 1 → 各 epoch の始点のみ（段階切替の switch 向き）
+def koch_explain = explain_anim(koch_anim, ~steps: 1)
 ```
+
+シェルピンスキーも同様に `switch` + ストリップ / `explain_anim` を用意しています（同ファイル内の `sierpinski_*`）。
 
 ポイント:
 
-- `switch` … 引数 pict を**時間順に**つなぐ（[1.2 Animated](1.2-Animated-Picts)）。
-- `Pict.epoch_set_extent` … 各ステップの実時間（秒）。
-- `Pict.snapshot(epoch)` … ある epoch の静的 pict（PNG 連番の書き出しにも使える）。
-- 連続補間したい場合は `cross_fade` / `magic_move` を挟む応用も可能（深さごと形状が大きく変わるため、段階切替の方が「構築」に向く）。
+| API | 役割 |
+|-----|------|
+| `switch` | 深さごとの静的 pict を epoch 順に直列化（[1.2 Animated](1.2-Animated-Picts)） |
+| `Pict.snapshot(i)` | epoch `i` の静的フレーム |
+| `beside` + snapshot 列 | **ストリップ**（構築過程の一覧） |
+| `explain_anim` | 公式 animate 章と同じタイムライン図 |
 
-実行例は各ステップを `koch-step-0.png` … として書き出します。
-
-```bash
-racket examples/fractal-koch-animate.rhm
-# → koch-step-0.png … koch-step-5.png
-```
+- アニメ pict をそのまま評価すると **epoch 0 の 1 枚だけ**見える（仕様どおり）。  
+- **Slideshow** での実時間再生や PNG 連番は別経路（`examples/fractal-koch-animate.rhm` は PNG 版）。  
 
 ---
 

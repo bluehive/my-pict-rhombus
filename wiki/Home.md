@@ -34,7 +34,7 @@ import: pict open
 
 | ページ | 内容 |
 |--------|------|
-| [Examples-Fractals](Examples-Fractals) | フラクタル描写 5 種（静的 3・3D 風 1・構築アニメ 1） |
+| [Examples-Fractals](Examples-Fractals) | フラクタル描写 5 種（静的 3・3D 風 1・DrRacket 向け構築可視化） |
 
 実行可能なコードはリポジトリの [`examples/`](https://github.com/bluehive/my-pict-rhombus/tree/main/examples) にもあります。
 
