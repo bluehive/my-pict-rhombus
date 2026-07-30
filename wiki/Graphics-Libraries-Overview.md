@@ -12,7 +12,7 @@ Rhombus 周辺でよく出てくる **pict / draw / slideshow / big-bang** の�
 関連:
 
 - 本 Wiki の pict 章一覧 → [Home](Home)
-- フラクタルサンプル（DrRacket 向け構築可視化）→ [Examples-Fractals](Examples-Fractals)
+- フラクタルサンプル（pict 構築可視化 §5 / big-bang 動的再生 §6）→ [Examples-Fractals](Examples-Fractals)
 - Processing 風の imperative スケッチ → [re-sketching-rhombus](https://github.com/bluehive/re-sketching-rhombus)（別リポジトリ）
 
 ---
@@ -239,7 +239,8 @@ Racket / 学生言語から使う **教育用インタラクティブ世界**。
 | 図を合成して文書・Wiki・論文に載せる | **pict** |
 | PNG を細かく描きたい / パス・Pen | **draw**（± pict の `dc`） |
 | 発表スライドでアニメ遷移 | **pict + slideshow** |
-| DrRacket で構築過程を**一覧で見る** | **pict** + snapshot / `explain_anim` |
+| DrRacket で構築過程を**一覧で見る** | **pict** + snapshot / `explain_anim`（[Examples-Fractals §5](Examples-Fractals)） |
+| 同じ構築過程を**ウィンドウで再生** | **big-bang**（[Examples-Fractals §6](Examples-Fractals) · `examples/fractal-construction-big-bang.rkt`） |
 | キー操作のミニゲーム・物理っぽい動き | **big-bang**（または re-sketching / GUI） |
 | Processing 風 `setup`/`draw` | [re-sketching-rhombus](https://github.com/bluehive/re-sketching-rhombus) |
 

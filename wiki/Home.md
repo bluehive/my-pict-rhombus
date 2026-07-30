@@ -2,6 +2,8 @@
 
 Rhombus の **pict** ライブラリは、2D の**関数型**な絵（静的・アニメーション）を組み立てるためのものです。
 
+**実装・整備:** gork · リポジトリ: [bluehive/my-pict-rhombus](https://github.com/bluehive/my-pict-rhombus)
+
 ```rhombus
 import: pict open
 // パッケージ: rhombus-pict-lib
@@ -34,6 +36,7 @@ import: pict open
 
 | ページ | 内容 |
 |--------|------|
+| [Rhombus-Quick-Tutorial](Rhombus-Quick-Tutorial) | **Rhombus 公式クイック入門**（画像で学ぶステップバイステップチュートリアル翻訳） |
 | [Graphics-Libraries-Overview](Graphics-Libraries-Overview) | **pict / draw / slideshow / big-bang** の特徴・可否・アニメ有無 |
 | [Shrubbery-Notation](Shrubbery-Notation) | シュラブリー記法（re-sketching issues [#1](https://github.com/bluehive/re-sketching-rhombus/issues/1) / [#2](https://github.com/bluehive/re-sketching-rhombus/issues/2) の転記） |
 
@@ -41,7 +44,7 @@ import: pict open
 
 | ページ | 内容 |
 |--------|------|
-| [Examples-Fractals](Examples-Fractals) | フラクタル描写 5 種（静的 3・3D 風 1・DrRacket 向け構築可視化） |
+| [Examples-Fractals](Examples-Fractals) | フラクタル描写（静的 3・3D 風 1・pict 構築可視化・**big-bang 動的再生**） |
 
 実行可能なコードはリポジトリの [`examples/`](https://github.com/bluehive/my-pict-rhombus/tree/main/examples) にもあります。
 

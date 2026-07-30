@@ -1,6 +1,7 @@
-# サンプル: フラクタル描写 × 5
+# サンプル: フラクタル描写
 
-`rhombus-pict`（`import: pict open`）で描くフラクタルのサンプルです。
+主に `rhombus-pict`（`import: pict open`）で描くフラクタルのサンプルです。  
+**§6 のみ** 目的・ライブラリが異なり、`2htdp/universe` の **big-bang** による動的アニメです。
 
 | # | 種類 | 内容 | リポジトリの実行例 |
 |---|------|------|-------------------|
@@ -8,7 +9,8 @@
 | 2 | **静的** | コッホ雪片 | [`examples/fractal-koch.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-koch.rhm) |
 | 3 | **静的** | フラクタル木 | [`examples/fractal-tree.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-tree.rhm) |
 | 4 | **3D 風** | シェルピンスキー四面体（斜投影） | [`examples/fractal-tetrahedron-3d.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-tetrahedron-3d.rhm) |
-| 5 | **アニメ（DrRacket）** | 構築過程: snapshot ストリップ + `explain_anim` | [`examples/fractal-construction-drracket.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-construction-drracket.rhm) |
+| 5 | **アニメ（pict）** | 構築過程: snapshot ストリップ + `explain_anim` | [`examples/fractal-construction-drracket.rhm`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-construction-drracket.rhm) |
+| 6 | **アニメ（big-bang）** | 同じ構築ロジックの**動的**再生 | [`examples/fractal-construction-big-bang.rkt`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-construction-big-bang.rkt) |
 
 前提（**Racket 8.14+ と Rhombus**。Ubuntu 同梱 8.10 では動きません）:
 
@@ -371,6 +373,98 @@ def koch_explain = explain_anim(koch_anim, ~steps: 1)
 
 - アニメ pict をそのまま評価すると **epoch 0 の 1 枚だけ**見える（仕様どおり）。  
 - **Slideshow** での実時間再生や PNG 連番は別経路（`examples/fractal-koch-animate.rhm` は PNG 版）。  
+- **ウィンドウで深さが進む動的アニメ**が欲しい場合は **§6（big-bang）**。幾何は同じ、再生モデルが違う。
+
+---
+
+## 6. アニメ（big-bang）— 同じ構築ロジックの動的再生
+
+> **§5 との違い（必ずここを読む）**
+>
+> | | **§5 pict** | **§6 big-bang（本節）** |
+> |--|--------------|-------------------------|
+> | **目的** | 構築過程を snapshot / `explain_anim` で**検査・一覧**する | ウィンドウで深さ 0→max を**リアルタイム再生**する |
+> | **言語** | `#lang rhombus` | `#lang racket` |
+> | **ライブラリ** | `rhombus-pict-lib`（`import: pict open`） | `htdp-lib`（`2htdp/image` + `2htdp/universe`） |
+> | **アニメの意味** | epoch / time box 付きの**絵データ** | WorldState + `on-tick` / `to-draw` の**イベント駆動** |
+> | **DrRacket** | Interactions で静止画ボードを評価 | **Run でキャンバスが動く** |
+> | **入力** | なし | キー（一時停止・深さ・モード切替） |
+> | **同名に注意** | pict の `animate` / `switch` | big-bang の `animate` は**別物** |
+>
+> 幾何（コッホ分割・シェルピンスキー再帰）は §5 と**同型**。違うのは「何のために・どの API で見せるか」だけです。  
+> 比較の詳細: [Graphics-Libraries-Overview](Graphics-Libraries-Overview)
+
+実行ファイル:
+
+[`examples/fractal-construction-big-bang.rkt`](https://github.com/bluehive/my-pict-rhombus/blob/main/examples/fractal-construction-big-bang.rkt)
+
+### 実行
+
+```bash
+# ウィンドウで再生（GUI 必須）
+racket examples/fractal-construction-big-bang.rkt
+
+# 幾何・描画のヘッドレス検査のみ
+racket examples/fractal-construction-big-bang.rkt --self-check
+```
+
+未導入なら: `raco pkg install htdp-lib`（多くの Racket 配布に標準同梱）。
+
+### 操作
+
+| キー | 動作 |
+|------|------|
+| スペース | 一時停止 / 再開 |
+| ← / → | 深さを 1 段戻す / 進める |
+| `0`–`5` | 深さを直接指定 |
+| `k` / `s` | コッホ / シェルピンスキー |
+| `r` | 深さ 0 にリセット |
+| `q` | 終了 |
+
+### コアの対応関係
+
+| pict（§5） | big-bang（§6） |
+|------------|----------------|
+| `switch` で深さフレームを epoch 直列化 | `world` の `depth` を tick で進める |
+| `snapshot(i)` / ストリップ | `to-draw` が現在の `depth` を描く |
+| `explain_anim` | （なし。代わりにステータス行 + キー操作） |
+| `polyline_dc` + `dc` | `add-polygon` / `triangle` + `above`/`beside` |
+| Interactions でボード評価 | `big-bang` がウィンドウを開く |
+
+### 抜粋（世界・tick・描画）
+
+```racket
+#lang racket
+(require 2htdp/image 2htdp/universe lang/posn)
+
+(struct world (mode depth paused) #:transparent)
+;; mode ∈ {'koch, 'sierpinski}
+
+(define (tock w)
+  (cond
+    [(world-paused w) w]
+    [else
+     (define d (world-depth w))
+     (define next (if (>= d MAX-DEPTH) 0 (add1 d)))
+     (world (world-mode w) next #f)]))
+
+(define (render w)
+  ;; koch-points / sierpinski は §2・§5 と同型の幾何
+  (above/align "left"
+               (text (status-line w) 14 "black")
+               (frame-for w)))
+
+(big-bang INITIAL-WORLD
+  [on-tick tock 0.7]
+  [to-draw render]
+  [on-key on-key-handler]
+  [name "Fractal construction (big-bang)"])
+```
+
+ポイント:
+
+- **pict を置き換えるものではない。** 文書・スライド用の絵データ（§5）と、教育用ワールドの再生（§6）は役割が違う。
+- 同じ再帰を二つの API で書くと、[Graphics-Libraries-Overview](Graphics-Libraries-Overview) の対比が手で確かめられる。
 
 ---
 
@@ -406,6 +500,7 @@ fun save_png(p :: Pict, path :: String):
 | 点列 + `dc`/`lines` | コッホ、曲線系 |
 | セグメント列 + `dc`/`line` | 木・L-system 風 |
 | 3D 頂点 + 斜投影 + `polygon` | 四面体・スポンジなどの「立体」 |
-| `switch` + 深さフレーム | 構築過程アニメ |
+| `switch` + 深さフレーム（pict） | 構築過程の**検査図**（§5） |
+| big-bang + WorldState（2htdp） | 構築過程の**動的再生**（§6） |
 
-次のステップ案: メンガースポンジの投影、L-system 文字列、`animate` による線分の伸長補間など。
+次のステップ案: メンガースポンジの投影、L-system 文字列、pict の `animate` による線分の伸長補間、big-bang 側での補間フレームなど。

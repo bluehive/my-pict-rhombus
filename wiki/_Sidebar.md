@@ -20,7 +20,7 @@
   - [Graphics libs overview](Graphics-Libraries-Overview)
   - [Shrubbery Notation](Shrubbery-Notation)
 - **Samples**
-  - [Fractals ×5](Examples-Fractals)
+  - [Fractals](Examples-Fractals)
 
 ---
 [Repository](https://github.com/bluehive/my-pict-rhombus) · [公式原文](https://docs.racket-lang.org/rhombus-pict/)
