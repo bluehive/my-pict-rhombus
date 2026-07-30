@@ -1,0 +1,77 @@
+#lang rhombus
+
+// 静的 2: コッホ雪片（Koch snowflake）
+//   racket examples/fractal-koch.rhm
+
+import:
+  pict open
+  draw open
+
+fun save_png(p :: Pict, path :: String):
+  let w = math.exact(math.ceiling(p.width))
+  let h = math.exact(math.ceiling(p.height))
+  let bm = Bitmap([w, h])
+  let bmdc = bm.make_dc()
+  bmdc.pen := Pen(~style: #'transparent)
+  bmdc.brush := Brush(~color: "white")
+  bmdc.rectangle(Rect([0, 0], [w * 1.0, h * 1.0]))
+  p.draw(bmdc)
+  bm.write(path, ~kind: #'png)
+
+// 線分 p1→p2 を depth 回コッホ分割し、途中点列を返す（終点を含む）
+fun koch_segment(p1, p2, depth):
+  cond
+  | depth <= 0:
+      [p2]
+  | ~else:
+      let [x1, y1] = p1
+      let [x2, y2] = p2
+      let dx = x2 - x1
+      let dy = y2 - y1
+      let a = [x1 + dx / 3, y1 + dy / 3]
+      let b = [x1 + 2 * dx / 3, y1 + 2 * dy / 3]
+      let px = dx / 3
+      let py = dy / 3
+      // 中間 1/3 を 60° 外側へ折る
+      let peak = [a[0] + px * 0.5 - py * math.sqrt(3) / 2,
+                  a[1] + px * math.sqrt(3) / 2 + py * 0.5]
+      koch_segment(p1, a, depth - 1)
+        ++ koch_segment(a, peak, depth - 1)
+        ++ koch_segment(peak, b, depth - 1)
+        ++ koch_segment(b, p2, depth - 1)
+
+fun koch_points(depth, size):
+  let h = size * math.sqrt(3) / 2
+  let p0 = [0.0, h]
+  let p1 = [size, h]
+  let p2 = [size / 2, 0.0]
+  [p0]
+    ++ koch_segment(p0, p1, depth)
+    ++ koch_segment(p1, p2, depth)
+    ++ koch_segment(p2, p0, depth)
+
+fun polyline_dc(pts, ~line: color = "navy", ~line_width: lw = 1.5):
+  let xs = for List (p in pts): p[0]
+  let ys = for List (p in pts): p[1]
+  let min_x = math.min(& xs)
+  let min_y = math.min(& ys)
+  let max_x = math.max(& xs)
+  let max_y = math.max(& ys)
+  let w = max_x - min_x + 4
+  let h = max_y - min_y + 4
+  let norm = for List (p in pts): [p[0] - min_x + 2, p[1] - min_y + 2]
+  dc(fun (d :: DC, ox, oy):
+       d.pen := Pen(~color: color, ~width: lw)
+       d.brush := Brush(~style: #'transparent)
+       d.lines(for List (p in norm): [ox + p[0], oy + p[1]]),
+     ~width: w,
+     ~height: h,
+     ~line: #false,
+     ~fill: #false)
+
+def pict = polyline_dc(koch_points(4, 300),
+                       ~line: "darkblue",
+                       ~line_width: 1.2).pad(10)
+println([pict.width, pict.height])
+save_png(pict, "koch.png")
+println("wrote koch.png")

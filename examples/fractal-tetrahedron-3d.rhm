@@ -1,0 +1,98 @@
+#lang rhombus
+
+// 3D 風: シェルピンスキー四面体（等角風投影）
+//   racket examples/fractal-tetrahedron-3d.rhm
+//
+// pict は 2D だが、3D 頂点を斜投影して「立体フラクタル」を表現する。
+
+import:
+  pict open
+  draw open
+
+fun save_png(p :: Pict, path :: String):
+  let w = math.exact(math.ceiling(p.width))
+  let h = math.exact(math.ceiling(p.height))
+  let bm = Bitmap([w, h])
+  let bmdc = bm.make_dc()
+  bmdc.pen := Pen(~style: #'transparent)
+  bmdc.brush := Brush(~color: "white")
+  bmdc.rectangle(Rect([0, 0], [w * 1.0, h * 1.0]))
+  p.draw(bmdc)
+  bm.write(path, ~kind: #'png)
+
+fun flatten(ll):
+  match ll
+  | []: []
+  | [row, & rest]: row ++ flatten(rest)
+
+// 斜投影: z を x,y に少し混ぜる
+fun project(x, y, z):
+  [x + 0.55 * z, y + 0.32 * z]
+
+fun mid3(a, b):
+  [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]
+
+// 四面体の 4 頂点を再帰分割し、葉では 4 面を返す
+fun tetra_faces(depth, a, b, c, d):
+  cond
+  | depth <= 0:
+      [[a, b, c], [a, b, d], [a, c, d], [b, c, d]]
+  | ~else:
+      let ab = mid3(a, b)
+      let ac = mid3(a, c)
+      let ad = mid3(a, d)
+      let bc = mid3(b, c)
+      let bd = mid3(b, d)
+      let cd = mid3(c, d)
+      // 角の 4 小四面体（中心は空洞）
+      tetra_faces(depth - 1, a, ab, ac, ad)
+        ++ tetra_faces(depth - 1, ab, b, bc, bd)
+        ++ tetra_faces(depth - 1, ac, bc, c, cd)
+        ++ tetra_faces(depth - 1, ad, bd, cd, d)
+
+fun face_color(avg_z, elev):
+  cond
+  | avg_z > elev * 0.55: "#2E86AB"
+  | avg_z > elev * 0.30: "#A23B72"
+  | avg_z > elev * 0.12: "#F18F01"
+  | ~else: "#C73E1D"
+
+fun draw_tetra(depth, size):
+  let elev = size * math.sqrt(6) / 3
+  let a = [0.0, 0.0, 0.0]
+  let b = [size, 0.0, 0.0]
+  let c = [size / 2, size * math.sqrt(3) / 2, 0.0]
+  let d = [size / 2, size * math.sqrt(3) / 6, elev]
+  let faces = tetra_faces(depth, a, b, c, d)
+  let flat_pts = flatten(
+    for List (f in faces):
+      for List (p in f):
+        project(p[0], p[1], p[2]))
+  let xs = for List (p in flat_pts): p[0]
+  let ys = for List (p in flat_pts): p[1]
+  let min_x = math.min(& xs)
+  let min_y = math.min(& ys)
+  let max_x = math.max(& xs)
+  let max_y = math.max(& ys)
+  let w = max_x - min_x + 6
+  let hh = max_y - min_y + 6
+  dc(fun (dc_obj :: DC, ox, oy):
+       for (f in faces):
+         let pts = for List (p in f):
+                     let pr = project(p[0], p[1], p[2])
+                     [ox + pr[0] - min_x + 3,
+                      oy + pr[1] - min_y + 3]
+         let avg_z = (f[0][2] + f[1][2] + f[2][2]) / 3
+         let col = face_color(avg_z, elev)
+         dc_obj.pen := Pen(~color: "black", ~width: 0.4)
+         dc_obj.brush := Brush(~color: col)
+         dc_obj.polygon(pts),
+     ~width: w,
+     ~height: hh,
+     ~line: #false,
+     ~fill: #false)
+
+def pict = draw_tetra(3, 260).pad(12)
+println([pict.width, pict.height])
+save_png(pict, "tetrahedron-3d.png")
+println("wrote tetrahedron-3d.png")

@@ -1,0 +1,105 @@
+#lang rhombus
+
+// アニメ: コッホ雪片の「構築過程」（深さ 0 → 5）
+//   racket examples/fractal-koch-animate.rhm
+//
+// switch で各深さの静的 pict を epoch 順に並べ、
+// 描写過程をアニメ pict として表現する。
+
+import:
+  pict open
+  draw open
+
+fun save_png(p :: Pict, path :: String):
+  let w = math.exact(math.ceiling(p.width))
+  let h = math.exact(math.ceiling(p.height))
+  let bm = Bitmap([w, h])
+  let bmdc = bm.make_dc()
+  bmdc.pen := Pen(~style: #'transparent)
+  bmdc.brush := Brush(~color: "white")
+  bmdc.rectangle(Rect([0, 0], [w * 1.0, h * 1.0]))
+  p.draw(bmdc)
+  bm.write(path, ~kind: #'png)
+
+fun koch_segment(p1, p2, depth):
+  cond
+  | depth <= 0:
+      [p2]
+  | ~else:
+      let [x1, y1] = p1
+      let [x2, y2] = p2
+      let dx = x2 - x1
+      let dy = y2 - y1
+      let a = [x1 + dx / 3, y1 + dy / 3]
+      let b = [x1 + 2 * dx / 3, y1 + 2 * dy / 3]
+      let px = dx / 3
+      let py = dy / 3
+      let peak = [a[0] + px * 0.5 - py * math.sqrt(3) / 2,
+                  a[1] + px * math.sqrt(3) / 2 + py * 0.5]
+      koch_segment(p1, a, depth - 1)
+        ++ koch_segment(a, peak, depth - 1)
+        ++ koch_segment(peak, b, depth - 1)
+        ++ koch_segment(b, p2, depth - 1)
+
+fun koch_points(depth, size):
+  let h = size * math.sqrt(3) / 2
+  let p0 = [0.0, h]
+  let p1 = [size, h]
+  let p2 = [size / 2, 0.0]
+  [p0]
+    ++ koch_segment(p0, p1, depth)
+    ++ koch_segment(p1, p2, depth)
+    ++ koch_segment(p2, p0, depth)
+
+fun polyline_dc(pts, ~line: color = "navy", ~line_width: lw = 1.5):
+  let xs = for List (p in pts): p[0]
+  let ys = for List (p in pts): p[1]
+  let min_x = math.min(& xs)
+  let min_y = math.min(& ys)
+  let max_x = math.max(& xs)
+  let max_y = math.max(& ys)
+  let w = max_x - min_x + 4
+  let h = max_y - min_y + 4
+  let norm = for List (p in pts): [p[0] - min_x + 2, p[1] - min_y + 2]
+  dc(fun (d :: DC, ox, oy):
+       d.pen := Pen(~color: color, ~width: lw)
+       d.brush := Brush(~style: #'transparent)
+       d.lines(for List (p in norm): [ox + p[0], oy + p[1]]),
+     ~width: w,
+     ~height: h,
+     ~line: #false,
+     ~fill: #false)
+
+// 全 epoch の再生秒数 (extent) を揃える
+fun set_extents(a :: Pict, i, n, sec):
+  cond
+  | i >= n: a
+  | ~else: set_extents(a.epoch_set_extent(i, sec), i + 1, n, sec)
+
+// 深さ 0..max_depth のフレームを作り、switch で直列アニメ化
+fun koch_construction_anim(~max_depth: max_depth = 5,
+                           ~size: size = 280,
+                           ~sec_per_step: sec = 0.8):
+  let frames:
+    for List (depth in 0..=max_depth):
+      // ラベル付きで「構築ステップ」を明示
+      let snow = polyline_dc(koch_points(depth, size),
+                             ~line: "darkblue",
+                             ~line_width: 1.5)
+      let label = text("depth = " ++ to_string(depth))
+      stack(label.pad(~bottom: 8), snow).pad(12)
+  // 各フレームを 1 epoch。sec_per_step を延ばすと再生がゆっくりになる
+  let anim = switch(& frames)
+  set_extents(anim, 0, anim.duration, sec)
+
+def anim = koch_construction_anim(~max_depth: 5, ~size: 280)
+println(["duration (epochs)", anim.duration])
+
+// 各 epoch のスナップショットを PNG に書き出す
+// （slideshow や GUI 再生の代わりの簡易プレビュー）
+for (i in 0..anim.duration):
+  let path = "koch-step-" ++ to_string(i) ++ ".png"
+  save_png(anim.snapshot(i), path)
+  println("wrote " ++ path)
+
+println("done — open koch-step-*.png to see the construction sequence")

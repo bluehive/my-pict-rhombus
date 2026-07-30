@@ -23,6 +23,28 @@ Wiki に各章の日本語翻訳（概要・主要 API・コード例）を掲�
 | 放射状図形 | [Pict-Radial-Shapes](https://github.com/bluehive/my-pict-rhombus/wiki/9-Pict-Radial-Shapes) |
 | 吹き出し | [Pict-Speech-Balloons](https://github.com/bluehive/my-pict-rhombus/wiki/10-Pict-Speech-Balloons) |
 | コード as Pict | [Code-as-Picts](https://github.com/bluehive/my-pict-rhombus/wiki/11-Code-as-Picts) |
+| **サンプル: フラクタル ×5** | [Examples-Fractals](https://github.com/bluehive/my-pict-rhombus/wiki/Examples-Fractals) |
+
+## フラクタルサンプル
+
+Wiki に静的 3 種・3D 風 1 種・構築アニメ 1 種のコードを掲載しています。実行用スクリプト:
+
+```bash
+raco pkg install rhombus-pict-lib   # 未導入なら
+racket examples/fractal-sierpinski.rhm
+racket examples/fractal-koch.rhm
+racket examples/fractal-tree.rhm
+racket examples/fractal-tetrahedron-3d.rhm
+racket examples/fractal-koch-animate.rhm   # koch-step-*.png を出力
+```
+
+| ファイル | 内容 |
+|----------|------|
+| `examples/fractal-sierpinski.rhm` | シェルピンスキーの三角形（静的） |
+| `examples/fractal-koch.rhm` | コッホ雪片（静的） |
+| `examples/fractal-tree.rhm` | フラクタル木（静的） |
+| `examples/fractal-tetrahedron-3d.rhm` | シェルピンスキー四面体（斜投影・3D 風） |
+| `examples/fractal-koch-animate.rhm` | コッホ構築過程（`switch` アニメ） |
 
 ## Wiki の同期
 

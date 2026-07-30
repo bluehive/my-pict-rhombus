@@ -1,0 +1,70 @@
+#lang rhombus
+
+// 静的 3: フラクタル木（binary fractal tree）
+//   racket examples/fractal-tree.rhm
+
+import:
+  pict open
+  draw open
+
+fun save_png(p :: Pict, path :: String):
+  let w = math.exact(math.ceiling(p.width))
+  let h = math.exact(math.ceiling(p.height))
+  let bm = Bitmap([w, h])
+  let bmdc = bm.make_dc()
+  bmdc.pen := Pen(~style: #'transparent)
+  bmdc.brush := Brush(~color: "white")
+  bmdc.rectangle(Rect([0, 0], [w * 1.0, h * 1.0]))
+  p.draw(bmdc)
+  bm.write(path, ~kind: #'png)
+
+fun flatten(ll):
+  match ll
+  | []: []
+  | [row, & rest]: row ++ flatten(rest)
+
+// 再帰で枝セグメント [x1,y1,x2,y2] を集める
+fun tree_segs(x, y, len, ang, depth, branch_angle, segs):
+  cond
+  | depth < 0 || len < 1.0:
+      segs
+  | ~else:
+      let x2 = x + len * math.cos(ang)
+      let y2 = y - len * math.sin(ang)
+      let segs2 = [[x, y, x2, y2], & segs]
+      let segs3 = tree_segs(x2, y2, len * 0.72,
+                            ang + branch_angle, depth - 1,
+                            branch_angle, segs2)
+      tree_segs(x2, y2, len * 0.72,
+                ang - branch_angle, depth - 1,
+                branch_angle, segs3)
+
+fun tree(depth, len, branch_angle,
+         ~line: color = "sienna",
+         ~line_width: lw = 2.0):
+  let segs = tree_segs(0.0, 0.0, len * 1.0, math.pi / 2,
+                       depth, branch_angle, [])
+  let xs = flatten(for List (s in segs): [s[0], s[2]])
+  let ys = flatten(for List (s in segs): [s[1], s[3]])
+  let min_x = math.min(& xs)
+  let min_y = math.min(& ys)
+  let max_x = math.max(& xs)
+  let max_y = math.max(& ys)
+  let w = max_x - min_x + 4
+  let h = max_y - min_y + 4
+  dc(fun (d :: DC, ox, oy):
+       d.pen := Pen(~color: color, ~width: lw, ~cap: #'round)
+       for (s in segs):
+         d.line([ox + s[0] - min_x + 2, oy + s[1] - min_y + 2],
+                [ox + s[2] - min_x + 2, oy + s[3] - min_y + 2]),
+     ~width: w,
+     ~height: h,
+     ~line: #false,
+     ~fill: #false)
+
+def pict = tree(9, 90, math.pi / 6.5,
+                ~line: "saddlebrown",
+                ~line_width: 1.4).pad(10)
+println([pict.width, pict.height])
+save_png(pict, "tree.png")
+println("wrote tree.png")

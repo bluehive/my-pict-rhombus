@@ -1,0 +1,40 @@
+#lang rhombus
+
+// 静的 1: シェルピンスキーの三角形（Sierpinski triangle）
+//   racket examples/fractal-sierpinski.rhm
+
+import:
+  pict open
+  draw open
+
+fun save_png(p :: Pict, path :: String):
+  let w = math.exact(math.ceiling(p.width))
+  let h = math.exact(math.ceiling(p.height))
+  let bm = Bitmap([w, h])
+  let bmdc = bm.make_dc()
+  bmdc.pen := Pen(~style: #'transparent)
+  bmdc.brush := Brush(~color: "white")
+  bmdc.rectangle(Rect([0, 0], [w * 1.0, h * 1.0]))
+  p.draw(bmdc)
+  bm.write(path, ~kind: #'png)
+
+// 深さ n のシェルピンスキー三角形。
+// n=0 は塗りつぶし正三角形。n を増やすと 3 個の半分サイズへ再帰。
+fun sierpinski(n, size, ~fill: fill = "steelblue"):
+  cond
+  | n <= 0:
+      triangle(~width: size,
+               ~height: size * math.sqrt(3) / 2,
+               ~fill: fill,
+               ~line: #false)
+  | ~else:
+      let half = size / 2
+      let s = sierpinski(n - 1, half, ~fill: fill)
+      // 上に 1、下に 2 を beside / stack で配置
+      stack(s.pad(~left: half / 2, ~right: half / 2),
+            beside(s, s))
+
+def pict = sierpinski(5, 360, ~fill: "#3B6EA5").pad(12)
+println([pict.width, pict.height])
+save_png(pict, "sierpinski.png")
+println("wrote sierpinski.png")

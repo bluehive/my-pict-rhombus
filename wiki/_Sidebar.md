@@ -16,6 +16,8 @@
 - [9 Radial Shapes](9-Pict-Radial-Shapes)
 - [10 Balloons](10-Pict-Speech-Balloons)
 - [11 Code as Picts](11-Code-as-Picts)
+- **Samples**
+  - [Fractals ×5](Examples-Fractals)
 
 ---
 [Repository](https://github.com/bluehive/my-pict-rhombus) · [公式原文](https://docs.racket-lang.org/rhombus-pict/)
